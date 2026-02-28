@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dokumen</title>
+</head>
+<body>
+
+<h2>Upload Dokumen</h2>
+
+<!-- Pesan notifikasi -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+      <p style="color: blue;">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<!-- Form Upload -->
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file">
+    <button type="submit">Upload</button>
+</form>
+
+<hr>
+
+<h3>Daftar File:</h3>
+
+{% for file in files %}
+    <p>
+        {{ file }}
+        <a href="{{ url_for('download_file', filename=file) }}">Download</a>
+        <a href="{{ url_for('delete_file', filename=file) }}">Hapus</a>
+    </p>
+{% else %}
+    <p>Tidak ada file.</p>
+{% endfor %}
+
+</body>
+</html>

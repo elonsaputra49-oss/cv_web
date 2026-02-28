@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CV Saya</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>CV Saya</h1>
+    <nav>
+        <a href="/">Beranda</a>
+        <a href="/tentang">Tentang</a>
+        <a href="/pendidikan">Pendidikan</a>
+        <a href="/pengalaman">Pengalaman</a>
+        <a href="/dokumen">Dokumen</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="card">
+        {% block content %}
+        {% endblock %}
+    </div>
+</div>
+
+</body>
+</html>
